@@ -1,5 +1,16 @@
 ---
 
+# requires specific variables
+# {{ wl0_afterburner }}
+# {{ wl1_afterburner }}
+# {{ wlX_country_code }}
+# {{ wlX_country_rev }}
+# {{ wlX_btc_mode }}
+# {{ wifi_pass2 }}
+# {{ wlX_frameburst }}
+
+# takes 'wireless.nvram.j2' as Jinja2 templated script with variable from vault called at remote machine via 'shell' module 
+
 # requires 'reboot' task to commit changes and reboot router
 
 - name: Configure Advanced > Wireless

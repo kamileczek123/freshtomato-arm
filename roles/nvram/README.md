@@ -246,3 +246,12 @@ ansible-vault encrypt './files/<router_fqdn>/nvram/openvpn_server_1/ca.crt'
 ```
 
 File decryption is done during `copy` tasks using `decrypt: yes` parameter.
+
+## Parameter reference (firmware source)
+
+The nvram variables used by this role are defined in the FreshTomato firmware source:
+
+- `release/src-rt-6.x.4708/router/httpd/tomato.c`
+- `release/src-rt-7.14.114.x/src/router/httpd/tomato.c` — `src/router` in the 7.14 tree is a symlink to `../../src-rt-6.x.4708/router`, i.e. the same file
+
+Verified on branch `arm-master`: e.g. `wan_addget` is declared at `tomato.c:537` with default `V_01`.

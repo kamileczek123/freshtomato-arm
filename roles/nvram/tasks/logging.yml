@@ -1,5 +1,13 @@
 ---
 
+# requires specific variables
+# {{ log_file_keep }}
+# {{ log_file_custom }}
+# {{ log_file_path }}
+# {{ log_events }}
+
+# takes 'logging.nvram.j2' as Jinja2 templated script with variables from 'nvram.yml' called at remote machine via 'shell' module 
+
 - name: Administration > Logging
   ansible.builtin.shell: "{{ lookup('template', '{{ logging_nvram }}') }}"
   args: 

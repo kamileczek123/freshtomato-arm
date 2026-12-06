@@ -1,9 +1,21 @@
 ---
 
+# requires specific variables
+# {{ wan_* }}
+# {{ lan_* }}
+# {{ lan1_* }}
+# {{ wl0_* }}
+# {{ wl1_* }}
+# {{ wl2_* }}
+# requires sensitive variable
+# {{ wifi_pass }}
+
+# takes 'network.nvram.j2' as Jinja2 templated script with variable from vault called at remote machine via 'shell' module 
+
 # requires 'reboot' task to commit changes and reboot router
 
 - name: Configure Basic > Network
-  ansible.builtin.shell: "{{ lookup('template', '{{ network_nvram }}') }}"
+  ansible.builtin.shell: "{{ lookup('template', network_nvram) }}"
   args: 
     executable: /bin/sh
 

@@ -1,5 +1,25 @@
 ---
 
+# requires specific variables
+# {{ vlan0ports }}
+# {{ vlan1ports }}
+# {{ vlan2ports }}
+# {{ vlan3ports }}
+# {{ vlan0hwname }}
+# {{ vlan1hwname }}
+# {{ vlan2hwname }}
+# {{ vlan3hwname }}
+# {{ wan_ifnameX }}
+# {{ manual_boot_nv }}
+# {{ lan_ifnames }}
+# {{ lan1_ifnames }}
+# {{ vlan0vid }}
+# {{ vlan1vid }}
+# {{ vlan2vid }}
+# {{ vlan3vid }}
+
+# takes 'vlan.nvram.j2' as Jinja2 templated script with variables from 'nvram.yml' called at remote machine via 'shell' module 
+
 # requires 'reboot' task to commit changes and reboot router
 
 - name: Advanced > VLAN

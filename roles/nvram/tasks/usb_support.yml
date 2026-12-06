@@ -1,16 +1,9 @@
 ---
 
-- name: Check if 'script_usbmount' is declared
-  ansible.builtin.set_fact:
-    script_usbmount_present: true
-  when: script_usbmount is defined and script_usbmount | length > 0
+# `backup` tasks require `usb_support` before
 
-- name: Check if 'script_usbumount' is declared
-  ansible.builtin.set_fact:
-    script_usbumount_present: true
-  when: script_usbumount is defined and script_usbumount | length > 0
-
-- name: Install USB boot scripts
+# uses Jinja templates
+- name: Copy USB boot scripts
   ansible.builtin.template:
     src: "{{ item.src }}"
     dest: "{{ item.dest }}"
@@ -18,15 +11,8 @@
     owner: root 
     group: root 
     mode: "{{ item.mode }}"
-  loop: "{{ usb_boot_default_scripts }}"
-  when: not script_usbmount_present and not script_usbumount_present
-
-- name: Uninstall USB boot scripts
-  ansible.builtin.file:
-    path: "{{ item.dest }}"
-    state: absent
-  loop: "{{ usb_boot_default_scripts }}"
-  when: script_usbmount_present or script_usbumount_present
+  loop: "{% if usb_boot_scripts is defined and usb_boot_scripts is iterable and usb_boot_scripts is not string %}{{ usb_boot_scripts }}{% else %}{{ usb_boot_default_scripts }}{% endif %}"
+  when: copy_usb_boot_scripts
 
 - name: Configure USB-NAS > USB Support
   ansible.builtin.shell: "{{ lookup('template', usb_support_nvram) }}"
@@ -39,7 +25,4 @@
     sleep 5
     nvram commit
     service usb restart
-
-- name: Run /opt/mount.autorun if USB boot scripts were installed
-  ansible.builtin.shell: /opt/mount.autorun
-  when: not script_usbmount_present and not script_usbumount_present
+    /opt/mount.autorun

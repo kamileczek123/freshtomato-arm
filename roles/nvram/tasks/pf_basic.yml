@@ -1,7 +1,11 @@
 ---
 
+# requires specific variables
+# {{ portforward }}
+
+# takes 'basic.nvram.j2' as Jinja2 templated script with variables from 'nvram.yml' called at remote machine via 'shell' module 
 - name: Port Forwarding > Basic
-  ansible.builtin.shell: "{{ lookup('template', '{{ pf_basic_nvram }}') }}"
+  ansible.builtin.shell: "{{ lookup('template', pf_basic_nvram) }}"
   args: 
     executable: /bin/sh
 

@@ -11,7 +11,7 @@ admin_access_nvram: "administration/admin_access.nvram.j2"
 logging_nvram: "administration/logging.nvram.j2"
 scheduler_nvram: "administration/scheduler.nvram.j2"
 scripts_nvram: "administration/scripts.nvram.j2"
-tomatoanon_nvram: "administration/tomatoanon.nvram"
+tomatoanon_nvram: "administration/tomatoanon.nvram.j2"
 snmp_nvram: "administration/snmp.nvram.j2"
 rstats_nvram: "administration/rstats_bandwidth_monitoring.nvram.j2"
 cstats_nvram: "administration/cstats_ip_traffic_monitoring.nvram.j2"
@@ -62,3 +62,5 @@ wireguard_wg1_nvram: "vpn/wireguard_wg1.nvram.j2"
 
 
 
+
+copy_usb_boot_scripts: true

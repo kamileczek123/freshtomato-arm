@@ -1,5 +1,13 @@
 ---
 
+# requires specific variables
+# {{ dhcpd_dmdns }}
+# {{ dns_addget }}
+# {{ dhcpd_gwmode }}
+# {{ dnsmasq_custom }}
+
+# takes 'dhcp_dns.nvram.j2' as Jinja2 templated script with variables from 'nvram.yml' called at remote machine via 'shell' module 
+
 # requires 'reboot' task to commit changes and reboot router
 
 - name: Advanced > DHCP/DNS

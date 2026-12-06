@@ -1,5 +1,12 @@
 ---
 
+# requires specific variables
+# {{ rstats_path }}
+# {{ rstats_stime }}
+# {{ rstats_bak }}
+
+# takes 'cstats_ip_traffic_monitoring.nvram.j2' as Jinja2 templated script with variables from 'nvram.yml' called at remote machine via 'shell' module 
+
 - name: Administration > Bandwidth Monitoring
   ansible.builtin.shell: "{{ lookup('template', rstats_bandwidth_monitoring_nvram) }}"
   args: 

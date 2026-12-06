@@ -1,9 +1,18 @@
 ---
 
+# requires specific variables
+# {{ wl0.1_* }}
+# {{ wl1.1_* }}
+# {{ wl2.1_* }}
+# requires sensitive variable
+# {{ wifi_pass2 }}
+
+# takes 'virtual_wireless.nvram.j2' as Jinja2 templated script with variable from vault called at remote machine via 'shell' module 
+
 # requires 'reboot' task to commit changes and reboot router
 
 - name: Configure Advanced > Virtual Wireless
-  ansible.builtin.shell: "{{ lookup('template', '{{ virtual_wireless_nvram }}') }}"
+  ansible.builtin.shell: "{{ lookup('template', virtual_wireless_nvram) }}"
   args: 
     executable: /bin/sh
 

@@ -1,5 +1,7 @@
 ---
 
+# requires specific variables
+
 - name: Administration > SNMP
   ansible.builtin.shell: "{{ lookup('template', '{{ snmp_nvram }}') }}"
   args: 

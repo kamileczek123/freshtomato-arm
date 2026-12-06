@@ -1,5 +1,11 @@
 ---
 
+# requires specific variables
+# {{ script_init }}
+# {{ script_fire }}
+
+# takes 'scripts.nvram.j2' as Jinja2 templated script with variables from 'nvram.yml' called at remote machine via 'shell' module 
+
 # requires 'reboot' task to commit changes and reboot router
 
 - name: Administration > Scripts

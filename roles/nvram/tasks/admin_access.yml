@@ -1,6 +1,17 @@
 ---
 
+# requires specific variables
+# {{ remote_management }}
+# {{ http_wanport }}
+# {{ web_css }}
+# {{ sshd_remote }}
+# {{ sshd_rport }}
+# {{ sshd_authkeys }}
+
+# takes 'admin_access.nvram.j2' as Jinja2 templated script with variables from 'nvram.yml' called at remote machine via 'shell' module 
+
 # `backup` tasks require `admin_access` before
+
 
 - name: Administration > Admin Access
   ansible.builtin.shell: "{{ lookup('template', '{{ admin_access_nvram }}') }}"
@@ -10,5 +21,8 @@
 - name: Commit Administration > Admin Access changes
   ansible.builtin.shell: |
     nvram commit
+    # service admin restart # causes: UNREACHABLE! => {"changed": false,
+        # "msg": "Data could not be sent to remote host ... Make sure this host can be reached over ssh: ",
+        # "unreachable": true}
   args: 
     executable: /bin/sh

@@ -302,7 +302,7 @@ dhcpc_minpkt: '1'
 # dhcp_dns > DHCP / DNS Server (LAN)
 dhcpd_dmdns: '0'
 dnsmasq_debug: '0'
-dns_addget: '0'
+wan_addget: '1'   # firmware default V_01 (router/httpd/tomato.c); replaces dns_addget, which does not exist in firmware
 dns_intcpt: '0'
 dhcpd_gwmode: '0'
 dhcpd_static_only: '0'
@@ -756,3 +756,16 @@ wg1_preup: ''
 wg1_postup: ''
 wg1_predown: ''
 wg1_postdown: ''
+# --- added in 2026.1.2: parameters used by host configs / evolved templates ---
+# openvpn: to enable set ='1,', for vpn2 set ='2,', for both set ='1,2,', otherwise =''
+vpns_eas: ''
+# wireguard poll interval (seconds); hosts in production use 5
+wg0_poll: 5
+wg1_poll: 5
+# wireless: shared values for n/ac interfaces (wl0 / ccodes), per-interface wlN_* override in host configs
+wlX_afterburner: 'off'
+wlX_btc_mode: '0'
+wlX_frameburst: 'on'
+wlX_country_code: '#a'
+wlX_country_rev: '0'
+wlX_txpwr: '708'

@@ -1,6 +1,6 @@
 # Wireguard Configuration > wg0 > Config
-nvram set wg0_enable='{{ wg0_enable_on_start }}'
-nvram set wg0_file='{{ wg0_file }}'
+nvram set wg0_enable='{{ wg0_enable_on_start }}'   # to enable set ='1', otherwise ='0'
+nvram set wg0_file=''
 nvram set wg0_port='{{ wg0_port }}'
 nvram set wg0_key='{{ wg0_key }}'
 nvram set wg0_pubkey='{{ wg0_pubkey }}'
@@ -17,6 +17,7 @@ nvram set wg0_peer_dns='{{ wg0_peer_dns }}'
 nvram set wg0_lan='{{ wg0_lan }}'   # ='0' none, ='1' LAN0 (br0), ='2' LAN1 (br1), ='3' LAN0 (br0) and LAN1 (br1)
 nvram set wg0_rgw='{{ wg0_rgw }}'
 nvram set wg0_com='{{ wg0_com }}'.  # ='0' Internal Hub and Spoke, ='1' Internal Full Mesh Endpoint only, ='2' Internal Full Mesh, ='3' External VPN Provider
+nvram set wg0_poll='{{ wg0_poll }}'
 
 # Wireguard Configuration > wg0 > Peers
 nvram set wg0_peers='{{ wg0_peers }}'

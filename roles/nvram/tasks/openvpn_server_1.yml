@@ -9,9 +9,9 @@
     mode: '755'
   when: openvpn_server_1
 
-- name: Create '{{ opt_dir }}/var/log/openvpn' directory
+- name: Create '/tmp/var/log/openvpn' directory
   ansible.builtin.file:
-    path: "{{ opt_dir }}/var/log/openvpn"
+    path: "/tmp/var/log/openvpn"
     state: directory
     owner: root
     group: root
@@ -30,8 +30,17 @@
   loop: "{{ openvpn_server_1_files if openvpn_server_1_files is iterable and openvpn_server_1_files is not string else [] }}"
   when: openvpn_server_1
 
+# requires specific variables
+# {{ vpns1_eas }}
+# {{ vpns1_port }}
+# {{ vpns1_sn }}
+# {{ vpns1_nm }}
+# {{ vpns1_custom }}
+
+# takes 'openvpn_server_1.nvram.j2' as Jinja2 templated script with variables from 'nvram.yml' called at remote machine via 'shell' module 
+
 - name: VPN > OpenVPN Server > Server1
-  ansible.builtin.shell: "{{ lookup('template', '{{ openvpn_server_1_nvram }}') }}"
+  ansible.builtin.shell: "{{ lookup('template', openvpn_server_1_nvram) }}"
   args: 
     executable: /bin/sh
 

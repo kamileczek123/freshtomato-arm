@@ -1,5 +1,21 @@
 ---
 
+# requires specific variables
+# {{ sch_rboot }}
+# {{ sch_rcon }}
+# {{ sch_c1 }}
+# {{ sch_c1_cmd }}
+# {{ sch_c2 }}
+# {{ sch_c2_cmd }}
+# {{ sch_c3 }}
+# {{ sch_c3_cmd }}
+# {{ sch_c4 }}
+# {{ sch_c4_cmd }}
+# {{ sch_c5 }}
+# {{ sch_c5_cmd }}
+
+# takes 'scheduler.nvram.j2' as Jinja2 templated script with variables from 'nvram.yml' called at remote machine via 'shell' module 
+
 # `backup` tasks require `scheduler` before
 
 - name: Administration > Scheduler

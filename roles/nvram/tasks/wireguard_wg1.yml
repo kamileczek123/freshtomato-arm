@@ -1,5 +1,8 @@
 ---
 
+# requires specific variables
+# takes 'wireguard_wg1.nvram.j2' as Jinja2 templated script with variables from 'nvram.yml' called at remote machine via 'shell' module 
+
 - name: VPN > Wireguard > wg1
   ansible.builtin.shell: "{{ lookup('template', wireguard_wg1_nvram ) }}"
   args: 
