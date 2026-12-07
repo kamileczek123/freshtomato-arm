@@ -5,18 +5,11 @@
 # use '/sbin/blkid' to see available drives, partitions and labels
 
 /usr/bin/logger -s "mount.autorun: set mounts in /etc/fstab"
-# /dev/sda2
+# /dev/sda2 likely attached to usb1 (USB 3.0 port) 
 echo 'LABEL=_OPT /opt ext2 rw,noatime 0 2' >>/etc/fstab
 
-# /dev/sda1
-echo 'LABEL=_SWAP none swap sw 0 0' >>/etc/fstab
-
-# /dev/sdb2
-/bin/mkdir -p /mnt/opt2
-echo 'LABEL=_OPT2 /mnt/opt2 ext2 rw,noatime 0 2' >>/etc/fstab
-
-# /dev/sdb1
-# echo 'LABEL=_SWAP2 none swap sw 0 0' >>/etc/fstab
+# /dev/sda1 likely attached to usb1 (USB 3.0 port)
+echo 'LABEL=_SWAP" none swap sw 0 0' >>/etc/fstab
 
 /usr/bin/logger -s "mount.autorun: mounting /etc/fstab"
 /bin/mount -a
@@ -24,60 +17,9 @@ echo 'LABEL=_OPT2 /mnt/opt2 ext2 rw,noatime 0 2' >>/etc/fstab
 /usr/bin/logger -s "mount.autorun: enable swap"
 /sbin/swapon LABEL=_SWAP
 
-/usr/bin/logger -s "mount.autorun: Creating dirs and files on tmpfs..."
-mkdir -p /tmp/var/log/nginx
-mkdir -p /tmp/var/lib/nginx/body
-mkdir -p /tmp/var/lib/nginx/proxy
-mkdir -p /tmp/var/lib/nginx/fastcgi
-mkdir -p /tmp/var/lib/nginx/scgi
-mkdir -p /tmp/var/lib/nginx/uwsgi
-mkdir -p /tmp/var/log/openvpn
-touch /tmp/var/log/openvpn/openvpn1.log
-touch /tmp/var/log/openvpn/openvpn1-status.log
-touch /tmp/var/log/openvpn/openvpn2.log
-touch /tmp/var/log/openvpn/openvpn2-status.log
-/usr/bin/logger -s "mount.autorun: tmpfs dirs and files ready."
-
-# --- nginx log rotation (tmpfs is small; logs filled it once) ---
-# Registered here, not in script_init: /opt is not mounted at init time.
-/usr/bin/logger -s "mount.autorun: registering nginx log rotation cron"
-/usr/sbin/cru d nginxlogs 2>/dev/null
-/usr/sbin/cru a nginxlogs "17 * * * * /opt/nginx/nginx-logrotate.sh"
-
 if [ -x /opt/etc/init.d/rc.unslung ]; then
   if /opt/etc/init.d/rc.unslung start; then
     /usr/bin/logger -s "mount.autorun: Successfully finished starting Entware services."
-
-    # --- NEW: SSH KEY RESTORATION LOGIC ---
-    if [ -d "/opt/root/.ssh" ]; then
-      # Check if directory is not empty
-      if [ "$(ls -A /opt/root/.ssh)" ]; then
-        /usr/bin/logger -s "mount.autorun: Found persistent key(s). Restoring to /root/.ssh/..."
-        mkdir -p ~/.ssh
-        chmod 700 ~/.ssh
-
-        for file in /opt/root/.ssh/*; do
-          if [ -e "$file" ]; then
-            filename=$(basename "$file")
-            cp "$file" "/root/.ssh/$filename"
-            
-            if [ "${filename##*.}" = "pub" ]; then
-              chmod 644 "/root/.ssh/$filename"
-            else
-              chmod 600 "/root/.ssh/$filename"
-            fi
-          fi
-        done
-
-        /usr/bin/logger -s "mount.autorun: SSH key(s) restoration complete."
-      else
-        /usr/bin/logger -s "mount.autorun: WARNING: /opt/root/.ssh/ is empty."
-      fi
-    else
-      /usr/bin/logger -s "mount.autorun: WARNING: Persistent key(s) in '/opt/root/.ssh/' not found!"
-    fi
-    # --- END OF RESTORATION LOGIC ---
-
   else
     /usr/bin/logger -s "mount.autorun: ERROR, Unable to start Entware services."
   fi
