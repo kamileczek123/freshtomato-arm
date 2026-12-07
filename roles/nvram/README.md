@@ -11,7 +11,7 @@ References:
 
 Version compatibility:
 
-- `freshtomato-arm 2026.1`
+- `freshtomato-arm 2026.5 - 2026.1`
 
 ## Prerequisites
 
