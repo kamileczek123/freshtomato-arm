@@ -769,3 +769,9 @@ wlX_frameburst: 'on'
 wlX_country_code: '#a'
 wlX_country_rev: '0'
 wlX_txpwr: '708'
+# wireless: regulatory mode of the shared wl_country_code block (R8000+R7000)
+wl_reg_mode: 'off'
+# openvpn: server 1 DNS push list; server 2 NCP (hardware crypto)
+vpn_server_dns: '1,'
+vpns2_ncp_enable: '1'
+vpns2_ncp_ciphers: 'AES-256-GCM:AES-256-CBC'

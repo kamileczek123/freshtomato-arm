@@ -1,6 +1,6 @@
 # Wireguard Configuration > wg1 > Config
 nvram set wg1_enable='{{ wg1_enable_on_start }}'   # to enable set ='1', otherwise ='0'
-nvram set wg1_file=''
+nvram set wg1_file='{{ wg1_file }}'
 nvram set wg1_port='{{ wg1_port }}'
 nvram set wg1_key='{{ wg1_key }}'
 nvram set wg1_pubkey='{{ wg1_pubkey }}'

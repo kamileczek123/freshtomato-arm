@@ -1,6 +1,6 @@
 # Wireguard Configuration > wg0 > Config
 nvram set wg0_enable='{{ wg0_enable_on_start }}'   # to enable set ='1', otherwise ='0'
-nvram set wg0_file=''
+nvram set wg0_file='{{ wg0_file }}'
 nvram set wg0_port='{{ wg0_port }}'
 nvram set wg0_key='{{ wg0_key }}'
 nvram set wg0_pubkey='{{ wg0_pubkey }}'

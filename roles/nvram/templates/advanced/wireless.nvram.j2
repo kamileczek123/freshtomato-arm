@@ -5,7 +5,7 @@ nvram set wl0_frameburst='{{ wlX_frameburst }}'
 
 nvram set wl0_country_code='{{ wlX_country_code }}'
 nvram set wl0_country_rev='{{ wlX_country_rev }}'
-nvram set wl0_reg_mode='off'
+nvram set wl0_reg_mode='{{ wl0_reg_mode }}'
 nvram set wl0_txpwr='{{ wlX_txpwr }}'
 ## R8000
 nvram set 1:maxp2ga0='120'
@@ -29,7 +29,7 @@ nvram set wl1_frameburst='{{ wlX_frameburst }}'
 
 nvram set wl1_country_code='{{ wlX_country_code }}'
 nvram set wl1_country_rev='{{ wlX_country_rev }}'
-nvram set wl1_reg_mode='off'
+nvram set wl1_reg_mode='{{ wl1_reg_mode }}'
 nvram set wl1_txpwr='{{ wlX_txpwr }}'
 ## R8000
 nvram set 0:maxp5ga0='120,120,120,120'
@@ -53,7 +53,7 @@ nvram set wl2_frameburst='{{ wlX_frameburst }}'
 
 nvram set wl2_country_code='{{ wlX_country_code }}'
 nvram set wl2_country_rev='{{ wlX_country_rev }}'
-nvram set wl2_reg_mode='off'
+nvram set wl2_reg_mode='{{ wl2_reg_mode }}'
 nvram set wl2_txpwr='{{ wlX_txpwr }}'
 ## R8000
 nvram set 2:maxp5ga0='120,120,120,120'
@@ -67,5 +67,5 @@ nvram set 2:regrev='{{ wlX_country_rev }}'
 ## Common R8000+R7000
 nvram set wl_country_code='{{ wlX_country_code }}'
 nvram set wl_country_rev='{{ wlX_country_rev }}'
-nvram set wl_reg_mode='off'
+nvram set wl_reg_mode='{{ wl_reg_mode }}'
 nvram set wl_txpwr='{{ wlX_txpwr }}'
